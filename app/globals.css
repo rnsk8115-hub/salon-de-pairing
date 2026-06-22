@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: #002B49;
+  --color-navy-light: #003A62;
+  --color-navy-card: #00325A;
+  --color-gold: #C9A96E;
+  --color-gold-light: #E0C48A;
+  --color-hinoki: #A0785A;
+  --color-cream: #F5F0E8;
+  --color-white: #FFFFFF;
+  --color-gray: #8A9BAA;
+
+  --font-serif: var(--font-noto-serif);
+  --font-sans: var(--font-dm-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #002B49;
+  --foreground: #F5F0E8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #002B49;
+  color: #F5F0E8;
+  font-family: var(--font-dm-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-noto-serif), serif;
+  font-weight: 600;
+}
+
+/* スクロールバー非表示 */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* ゴールドボーダーカード */
+.card {
+  background-color: #003A62;
+  border: 1px solid rgba(201, 169, 110, 0.3);
+  border-radius: 12px;
+}
+
+/* ゴールドボタン */
+.btn-gold {
+  background-color: #C9A96E;
+  color: #002B49;
+  font-family: var(--font-noto-serif), serif;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 12px 24px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-gold:active {
+  background-color: #A08450;
+}
+
+/* アウトラインボタン */
+.btn-outline {
+  background-color: transparent;
+  color: #C9A96E;
+  border: 1px solid #C9A96E;
+  border-radius: 8px;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-outline:active {
+  background-color: rgba(201, 169, 110, 0.15);
+}
+
+/* 区切り線 */
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(to right, transparent, #C9A96E, transparent);
 }
